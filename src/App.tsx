@@ -1,13 +1,16 @@
 import './index.css'
 import { useState } from 'react'
-import RehearsalForm from './RehearsalForm/RehearsalForm'
+import RehearsalFormAdmin from './RehearsalForm/RehearsalFormAdmin'
+import RehearsalFormCastAndCrew from './RehearsalForm/RehearsalFormCastAndCrew'
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
-      <RehearsalForm />
+      <RehearsalFormAdmin />
+      <h1>CAST AND CREW:</h1>
+      <RehearsalFormCastAndCrew />
     </>
   )
 }

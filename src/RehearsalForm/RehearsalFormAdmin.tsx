@@ -3,7 +3,7 @@ import { RehearsalFormDates } from './RehearsalFormDates';
 import RehearsalFormHours from './RehearsalFormHours';
 import { RehearsalFormDays } from './RehearsalFormDays';
 
-const RehearsalForm = () => {
+const RehearsalFormAdmin = () => {
 
     return (
         <div className="flex flex-col justify-center items-center h-screen space-y-8">
@@ -20,4 +20,4 @@ const RehearsalForm = () => {
     )
 }
 
-export default RehearsalForm;
+export default RehearsalFormAdmin;
