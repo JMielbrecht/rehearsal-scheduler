@@ -55,3 +55,7 @@ export class Schedule {
     }
 }
 
+export interface ProductionDateRange {
+    from: Date | undefined;
+    to: Date | undefined;
+}

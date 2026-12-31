@@ -1,6 +1,6 @@
 import './index.css'
 import { useState } from 'react'
-import RehearsalFormAdmin from './RehearsalForm/RehearsalFormAdmin'
+import RehearsalFormAdmin, { RehearsalFormAdminBetter } from './RehearsalForm/RehearsalFormAdmin'
 import RehearsalFormCastAndCrew from './RehearsalForm/RehearsalFormCastAndCrew'
 
 function App() {
@@ -9,6 +9,8 @@ function App() {
   return (
     <>
       <RehearsalFormAdmin />
+      ======
+      <RehearsalFormAdminBetter />
       <h1>CAST AND CREW:</h1>
       <RehearsalFormCastAndCrew />
     </>

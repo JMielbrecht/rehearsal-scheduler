@@ -1,4 +1,5 @@
-import { Cast, Person, RehearsalDate, Scene, Schedule, Script } from './types';
+import { Schedule } from './types';
+import type {Cast, Person, RehearsalDate, Scene, Script} from './types'
 
 export const importScript  = () => {
     // TODO: Set up script importing logic (NO idea how to do this yet)

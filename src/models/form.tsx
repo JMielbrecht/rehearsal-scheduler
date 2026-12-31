@@ -1,11 +1,21 @@
 import * as z from "zod";
+import { type DateRange } from "react-day-picker"
+import type { ProductionDateRange } from "./types";
+
+const DayOfWeek = z.enum([
+  "Su", "M", "Tu", "W", "Th", "F", "Sa"
+])
+  
+type DayOfWeek = z.infer<typeof DayOfWeek>;
 
 export const productionFormSchema = z.object({
-    startDate: z.date(),
-    endDate: z.date(),
+    productionDates: {
+      from: z.date(),
+      to: z.date(),
+    },
     startTime: z.iso.time(),
     endTime: z.iso.time(),
-    daysOfWeek: z.union([z.literal('Su'), z.literal('M'), z.literal('Tu'), z.literal('W'), z.literal('Th'), z.literal('F'), z.literal('S')])
+    daysOfWeek: z.set(DayOfWeek)
 })
 
 export const dateSchema = z.preprocess((arg) => {
