@@ -4,9 +4,15 @@ import { useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
-const RehearsalFormHours = () => {
-    const [startTime, setStartTime] = useState<string>('18:00:00');
-    const [endTime, setEndTime] = useState<string>('21:00:00');
+interface IRehearsalHours {
+    productionHours: {
+        startTime: string;
+        endTime: string;
+    };
+    setProductionHours: (newTimeRange: {startTime: string; endTime: string; }) => void;
+}
+
+const RehearsalFormHours: React.FC<IRehearsalHours> = ({productionHours, setProductionHours}) => {
 
     return (
     <div className='flex flex-col gap-6'>
@@ -19,9 +25,13 @@ const RehearsalFormHours = () => {
             type='time'
             id='time-from'
             step='1'
-            defaultValue={startTime}
+            defaultValue={productionHours.startTime}
             onChange={(evt) => {
-                setStartTime(evt.target.value);
+                const newHours = {
+                    startTime: evt.target.value,
+                    endTime: productionHours.endTime
+                }
+                setProductionHours(newHours);
             }}
             className='bg-background appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none'
             />
@@ -34,9 +44,13 @@ const RehearsalFormHours = () => {
             type='time'
             id='time-to'
             step='1'
-            defaultValue={endTime}
+            defaultValue={productionHours.endTime}
             onChange={(evt) => {
-                setEndTime(evt.target.value);
+                const newHours = {
+                    startTime: productionHours.startTime,
+                    endTime: evt.target.value
+                }
+                setProductionHours(newHours);
             }}
             className='bg-background appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none'
             />
