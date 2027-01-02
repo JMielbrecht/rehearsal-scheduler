@@ -59,3 +59,8 @@ export interface ProductionDateRange {
     from: Date | undefined;
     to: Date | undefined;
 }
+
+export interface ProductionHours {
+    startTime: string;
+    endTime: string;
+}

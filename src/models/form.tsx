@@ -9,15 +9,13 @@ const DayOfWeek = z.enum([
 type DayOfWeek = z.infer<typeof DayOfWeek>;
 
 export const productionFormSchema = z.object({
-    productionDates: {
+    productionDates: z.object({
       from: z.date(),
       to: z.date(),
-    },
-    startTime: z.iso.time(),
-    endTime: z.iso.time(),
+    }),
+    productionHours: z.object({
+      startTime: z.iso.time(),
+      endTime: z.iso.time()
+    }),
     daysOfWeek: z.set(DayOfWeek)
 })
-
-export const dateSchema = z.preprocess((arg) => {
-  if (typeof arg == "string" || arg instanceof Date) return new Date(arg);
-}, z.date());
